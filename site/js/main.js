@@ -113,6 +113,86 @@
     update();
   }
 
+  /* ---------- Our Works: view toggle, sort, expertise filter, search ----------
+     Placeholder project data. Cards and list rows are written in work.html
+     (so the page reads without JS); they are matched to this data by data-id. */
+  const PROJECTS = [
+    { id: 'stayfolio',            name: 'STAYFOLIO',                 client: 'STAYFOLIO',           year: 2026, expertise: 'Commercial' },
+    { id: 'sight-beyond-seeing',  name: 'Sight Beyond Seeing',       client: 'Hyundai Motor Group', year: 2026, expertise: 'Commercial' },
+    { id: 'p03',                  name: 'Project Title 03',          client: 'Client Name',         year: 2025, expertise: 'Campaign' },
+    { id: 'p04',                  name: 'Project Title 04',          client: 'Client Name',         year: 2025, expertise: 'Commercial' },
+    { id: 'house-of-mccain',      name: 'House of McCain',           client: 'McCain',              year: 2025, expertise: 'Brand Experience' },
+    { id: 'hyundai-nano-cooling', name: 'Hyundai Nano Cooling Film', client: 'Hyundai Motor Group', year: 2024, expertise: 'Commercial' },
+    { id: 'p07',                  name: 'Project Title 07',          client: 'Client Name',         year: 2024, expertise: 'Campaign' },
+    { id: 'p08',                  name: 'Project Title 08',          client: 'Client Name',         year: 2023, expertise: 'Commercial' },
+    { id: 'p09',                  name: 'Project Title 09',          client: 'Client Name',         year: 2023, expertise: '3D / VFX' },
+    { id: 'p10',                  name: 'Project Title 10',          client: 'Client Name',         year: 2022, expertise: 'Campaign' },
+    { id: 'p11',                  name: 'Project Title 11',          client: 'Client Name',         year: 2021, expertise: 'Commercial' },
+    { id: 'p12',                  name: 'Project Title 12',          client: 'Client Name',         year: 2020, expertise: '3D / VFX' },
+  ];
+
+  const works = document.querySelector('.works');
+  if (works) {
+    const grid = works.querySelector('.works-grid');
+    const list = works.querySelector('.works-list ul');
+    const status = works.querySelector('.works-status');
+    const search = works.querySelector('[data-search]');
+    const expPanel = works.querySelector('#expertise-filter');
+    const expToggle = works.querySelector('[data-expertise-toggle]');
+    const state = { view: 'grid', sort: 'year', expertise: '', query: '' };
+
+    const setPressed = (buttons, active) => buttons.forEach(b => {
+      const on = b === active;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+
+    const render = () => {
+      const q = state.query.trim().toLowerCase();
+      const sorted = [...PROJECTS].sort((a, b) =>
+        state.sort === 'az' ? a.name.localeCompare(b.name) : b.year - a.year || PROJECTS.indexOf(a) - PROJECTS.indexOf(b));
+      let shown = 0;
+      sorted.forEach(p => {
+        const match = (!state.expertise || p.expertise === state.expertise) &&
+          (!q || `${p.name} ${p.client} ${p.year} ${p.expertise}`.toLowerCase().includes(q));
+        if (match) shown++;
+        [grid.querySelector(`[data-id="${p.id}"]`), list.querySelector(`[data-id="${p.id}"]`)].forEach(el => {
+          if (!el) return;
+          el.hidden = !match;
+          el.parentElement.appendChild(el); // re-append in sorted order
+        });
+      });
+      status.textContent = shown ? '' : 'No projects match your search.';
+    };
+
+    works.querySelectorAll('[data-view]').forEach((btn, _, all) => btn.addEventListener('click', () => {
+      state.view = btn.dataset.view;
+      setPressed([...all], btn);
+      works.querySelectorAll('[data-view-panel]').forEach(p => { p.hidden = p.dataset.viewPanel !== state.view; });
+    }));
+
+    works.querySelectorAll('[data-sort]').forEach((btn, _, all) => btn.addEventListener('click', () => {
+      state.sort = btn.dataset.sort;
+      setPressed([...all], btn);
+      render();
+    }));
+
+    expToggle.addEventListener('click', () => {
+      const open = expPanel.hidden;
+      expPanel.hidden = !open;
+      expToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    expPanel.querySelectorAll('[data-expertise]').forEach((btn, _, all) => btn.addEventListener('click', () => {
+      state.expertise = btn.dataset.expertise;
+      setPressed([...all], btn);
+      render();
+    }));
+
+    search.addEventListener('input', () => { state.query = search.value; render(); });
+    render();
+  }
+
   /* ---------- Film modal (placeholder until real video exists) ----------
      Without JS, [data-film] links simply go to the project page. */
   const filmTriggers = document.querySelectorAll('[data-film]');

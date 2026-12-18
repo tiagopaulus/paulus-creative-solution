@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Our Works · Creative Solution</title>
+  <meta name="description" content="Solutions we were trusted with.">
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Creative Solution, home">Creative Solution</a>
+    <a class="menu-toggle" href="#menu" aria-controls="menu" aria-label="Open menu">
+      <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+    </a>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Main">
+    <div class="menu__bar">
+      <a class="wordmark" href="index.html" tabindex="-1" aria-hidden="true">Creative Solution</a>
+      <a class="menu-close" href="#" aria-label="Close menu">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+      </a>
+    </div>
+    <ul class="menu__list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html" aria-current="page">Work</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <header class="page-title">
+      <h1 class="page-title__heading">Our Works</h1>
+      <p class="page-title__sub">Solutions we were trusted with.</p>
+    </header>
+
+    <section class="works" aria-label="Projects">
+      <!-- Toolbar: only shown when JS is running (it does nothing without it) -->
+      <div class="works-toolbar">
+        <div class="works-toolbar__views" role="group" aria-label="View">
+          <button type="button" class="tb-btn is-active" data-view="grid" aria-pressed="true">Grid</button>
+          <button type="button" class="tb-btn" data-view="list" aria-pressed="false">List</button>
+        </div>
+        <div class="works-toolbar__filters" role="group" aria-label="Sort and filter">
+          <span class="works-toolbar__label">Filter by:</span>
+          <button type="button" class="tb-btn" data-sort="az" aria-pressed="false">A - Z</button>
+          <button type="button" class="tb-btn is-active" data-sort="year" aria-pressed="true">Year</button>
+          <button type="button" class="tb-btn" data-expertise-toggle aria-expanded="false" aria-controls="expertise-filter">Expertise</button>
+        </div>
+        <label class="works-toolbar__search">
+          <span class="visually-hidden">Search projects</span>
+          <input type="search" placeholder="Search" autocomplete="off" data-search>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5.2" stroke="currentColor" fill="none" stroke-width="1"/><path d="M10.4 10.4L15 15" stroke="currentColor" stroke-width="1"/></svg>
+        </label>
+      </div>
+      <div class="expertise-filter" id="expertise-filter" hidden role="group" aria-label="Filter by expertise">
+        <button type="button" class="filter-chip is-active" data-expertise="" aria-pressed="true">All</button>
+        <button type="button" class="filter-chip" data-expertise="Commercial" aria-pressed="false">Commercial</button>
+        <button type="button" class="filter-chip" data-expertise="Campaign" aria-pressed="false">Campaign</button>
+        <button type="button" class="filter-chip" data-expertise="Brand Experience" aria-pressed="false">Brand Experience</button>
+        <button type="button" class="filter-chip" data-expertise="3D / VFX" aria-pressed="false">3D / VFX</button>
+      </div>
+      <p class="works-status" role="status" aria-live="polite"></p>
+
+      <!-- GRID view -->
+      <ul class="works-grid" data-view-panel="grid">
+        <li data-id="stayfolio">
+          <article class="work-card">
+            <img src="assets/img/stayfolio-640.webp" srcset="assets/img/stayfolio-640.webp 640w, assets/img/stayfolio-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1350" decoding="async" alt="A boy explores tall green grass">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2026</li><li>Commercial</li></ul>
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">STAYFOLIO</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="sight-beyond-seeing">
+          <article class="work-card">
+            <img src="assets/img/sight-beyond-seeing-640.webp" srcset="assets/img/sight-beyond-seeing-640.webp 640w, assets/img/sight-beyond-seeing-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1341" decoding="async" alt="A girl in a newspaper hat laughs at her mother">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2026</li><li>Commercial</li></ul>
+              <img class="work-card__award" src="assets/logos/award-cannes-lions.png" alt="Cannes Lions" width="800" height="653" loading="lazy">
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Sight Beyond Seeing</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="p03">
+          <article class="work-card">
+            <img src="assets/img/work-garden-generations-640.webp" srcset="assets/img/work-garden-generations-640.webp 640w, assets/img/work-garden-generations-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1337" decoding="async" alt="A young woman and an older woman talk in a sunlit garden">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2025</li><li>Campaign</li></ul>
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Project Title 03</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="p04">
+          <article class="work-card">
+            <img src="assets/img/work-sofa-couple-640.webp" srcset="assets/img/work-sofa-couple-640.webp 640w, assets/img/work-sofa-couple-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1346" loading="lazy" decoding="async" alt="A couple laughing together on a sofa">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2025</li><li>Commercial</li></ul>
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Project Title 04</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="house-of-mccain">
+          <article class="work-card">
+            <img src="assets/img/house-of-mccain-640.webp" srcset="assets/img/house-of-mccain-640.webp 640w, assets/img/house-of-mccain-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1392" loading="lazy" decoding="async" alt="Bright yellow House of McCain pop-up wall with signposts">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2025</li><li>Brand Experience</li></ul>
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">House of McCain</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="hyundai-nano-cooling">
+          <article class="work-card">
+            <img src="assets/img/hyundai-nano-cooling-640.webp" srcset="assets/img/hyundai-nano-cooling-640.webp 640w, assets/img/hyundai-nano-cooling-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1013" loading="lazy" decoding="async" alt="Boys splash and play in a muddy river">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2024</li><li>Commercial</li></ul>
+              <img class="work-card__award" src="assets/logos/award-sabre.png" alt="The SABRE Awards" width="800" height="475" loading="lazy">
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Hyundai Nano Cooling Film</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="p07">
+          <article class="work-card">
+            <img src="assets/img/work-girl-eating-640.webp" srcset="assets/img/work-girl-eating-640.webp 640w, assets/img/work-girl-eating-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1340" loading="lazy" decoding="async" alt="A mother feeds her laughing daughter">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2024</li><li>Campaign</li></ul>
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Project Title 07</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="p08">
+          <article class="work-card">
+            <img src="assets/img/work-arms-open-640.webp" srcset="assets/img/work-arms-open-640.webp 640w, assets/img/work-arms-open-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1348" loading="lazy" decoding="async" alt="A woman opens her arms wide in a bright room">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2023</li><li>Commercial</li></ul>
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Project Title 08</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="p09">
+          <article class="work-card">
+            <img src="assets/img/work-red-scarf-640.webp" srcset="assets/img/work-red-scarf-640.webp 640w, assets/img/work-red-scarf-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1348" loading="lazy" decoding="async" alt="A smiling woman with a red scarf over her shoulders">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2023</li><li>3D / VFX</li></ul>
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Project Title 09</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="p10">
+          <article class="work-card">
+            <img src="assets/img/work-doorstep-wave-640.webp" srcset="assets/img/work-doorstep-wave-640.webp 640w, assets/img/work-doorstep-wave-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1340" loading="lazy" decoding="async" alt="An older woman waves from her front door">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2022</li><li>Campaign</li></ul>
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Project Title 10</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="p11">
+          <article class="work-card">
+            <img src="assets/img/work-balloons-640.webp" srcset="assets/img/work-balloons-640.webp 640w, assets/img/work-balloons-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1353" loading="lazy" decoding="async" alt="Friends celebrate in a room full of balloons">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2021</li><li>Commercial</li></ul>
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Project Title 11</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-id="p12">
+          <article class="work-card">
+            <img src="assets/img/work-silhouette-640.webp" srcset="assets/img/work-silhouette-640.webp 640w, assets/img/work-silhouette-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 31vw" width="2400" height="1349" loading="lazy" decoding="async" alt="A man's silhouette against warm golden light">
+            <div class="work-card__overlay">
+              <ul class="work-card__tags"><li>2020</li><li>3D / VFX</li></ul>
+              <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Project Title 12</a></h3>
+              <div class="work-card__actions">
+                <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+
+      <!-- LIST view -->
+      <div class="works-list" data-view-panel="list" hidden>
+        <div class="works-list__head" aria-hidden="true">
+          <span>Project</span><span>Client</span><span>Year</span><span>Expertise</span>
+        </div>
+        <ul>
+          <li data-id="stayfolio"><a href="work/sight-beyond-seeing.html"><span class="wl-name">STAYFOLIO</span><span class="wl-client">STAYFOLIO</span><span class="wl-year">2026</span><span class="wl-exp">Commercial</span></a></li>
+          <li data-id="sight-beyond-seeing"><a href="work/sight-beyond-seeing.html"><span class="wl-name">Sight Beyond Seeing</span><span class="wl-client">Hyundai Motor Group</span><span class="wl-year">2026</span><span class="wl-exp">Commercial</span></a></li>
+          <li data-id="p03"><a href="work/sight-beyond-seeing.html"><span class="wl-name">Project Title 03</span><span class="wl-client">Client Name</span><span class="wl-year">2025</span><span class="wl-exp">Campaign</span></a></li>
+          <li data-id="p04"><a href="work/sight-beyond-seeing.html"><span class="wl-name">Project Title 04</span><span class="wl-client">Client Name</span><span class="wl-year">2025</span><span class="wl-exp">Commercial</span></a></li>
+          <li data-id="house-of-mccain"><a href="work/sight-beyond-seeing.html"><span class="wl-name">House of McCain</span><span class="wl-client">McCain</span><span class="wl-year">2025</span><span class="wl-exp">Brand Experience</span></a></li>
+          <li data-id="hyundai-nano-cooling"><a href="work/sight-beyond-seeing.html"><span class="wl-name">Hyundai Nano Cooling Film</span><span class="wl-client">Hyundai Motor Group</span><span class="wl-year">2024</span><span class="wl-exp">Commercial</span></a></li>
+          <li data-id="p07"><a href="work/sight-beyond-seeing.html"><span class="wl-name">Project Title 07</span><span class="wl-client">Client Name</span><span class="wl-year">2024</span><span class="wl-exp">Campaign</span></a></li>
+          <li data-id="p08"><a href="work/sight-beyond-seeing.html"><span class="wl-name">Project Title 08</span><span class="wl-client">Client Name</span><span class="wl-year">2023</span><span class="wl-exp">Commercial</span></a></li>
+          <li data-id="p09"><a href="work/sight-beyond-seeing.html"><span class="wl-name">Project Title 09</span><span class="wl-client">Client Name</span><span class="wl-year">2023</span><span class="wl-exp">3D / VFX</span></a></li>
+          <li data-id="p10"><a href="work/sight-beyond-seeing.html"><span class="wl-name">Project Title 10</span><span class="wl-client">Client Name</span><span class="wl-year">2022</span><span class="wl-exp">Campaign</span></a></li>
+          <li data-id="p11"><a href="work/sight-beyond-seeing.html"><span class="wl-name">Project Title 11</span><span class="wl-client">Client Name</span><span class="wl-year">2021</span><span class="wl-exp">Commercial</span></a></li>
+          <li data-id="p12"><a href="work/sight-beyond-seeing.html"><span class="wl-name">Project Title 12</span><span class="wl-client">Client Name</span><span class="wl-year">2020</span><span class="wl-exp">3D / VFX</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Giant wordmark -->
+    <div class="giant-wordmark" role="img" aria-label="Creative Solution">
+      <svg viewBox="0 0 1920 470" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+        <text class="giant-wordmark__solution" x="150" y="440" textLength="2130" lengthAdjust="spacing">SOLUTION</text>
+        <text class="giant-wordmark__creative" x="-6" y="298" textLength="1932" lengthAdjust="spacing">CREATIVE</text>
+      </svg>
+    </div>
+  </main>
+
+  <section class="cta" aria-label="Contact">
+    <p class="cta__title">
+      Got some<span class="cta__word"><span class="cta__blur">thing</span><a class="cta__pill" href="mailto:hello@creativesolution.com">Get in Touch<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9L9 1M3 1h6v6" stroke="currentColor" stroke-width="0.9" fill="none"/></svg></a></span> to solve?
+    </p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer__menu">
+      <h2 class="footer__label">Menu</h2>
+      <nav class="footer__nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__contact">
+      <h2 class="footer__label">Contact</h2>
+      <div class="footer__details">
+        <address>
+          Seoul, South Korea<br>
+          <span class="footer__muted">Gangnam-gu, Gangnam-daero 140gil 60</span>
+        </address>
+        <p>
+          Emails<br>
+          <a class="footer__muted" href="mailto:hello@creativesolution.com">hello@creativesolution.com</a><br>
+          <a class="footer__muted" href="mailto:jobs@creativesolution.com">jobs@creativesolution.com</a>
+        </p>
+      </div>
+    </div>
+    <a class="back-to-top" href="#top">Back to top
+      <svg viewBox="0 0 10 22" aria-hidden="true"><path d="M5 22V1M1 5l4-4 4 4" stroke="currentColor" stroke-width="0.9" fill="none"/></svg>
+    </a>
+    <div class="footer__legal">
+      <a href="#">Cookie Policy</a>
+      <a href="#">Privacy Policy</a>
+      <span>© 2026 All rights reserved.</span>
+    </div>
+  </footer>
+</body>
+</html>
