@@ -23,3 +23,10 @@ dist/
 # Temp
 *.tmp
 ~$*
+
+# Large design sources — never committed, never deployed
+*.ai
+*.pdf
+design/*.png
+design/_preview/
+assets/
