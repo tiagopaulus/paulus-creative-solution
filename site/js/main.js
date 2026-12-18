@@ -203,7 +203,7 @@
     const openStory = (focus = true) => {
       projectBody.classList.add('is-hidden');
       story.classList.add('is-open');
-      history.replaceState(null, '', '#full-story');
+      try { history.replaceState(null, '', '#full-story'); } catch (e) { /* sandboxed frame */ }
       title.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       if (focus) story.querySelector('.story-close').focus({ preventScroll: true });
       window.dispatchEvent(new Event('scroll'));
@@ -211,7 +211,7 @@
     const closeStory = () => {
       story.classList.remove('is-open');
       projectBody.classList.remove('is-hidden');
-      history.replaceState(null, '', location.pathname + location.search);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sandboxed frame */ }
       title.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       title.focus({ preventScroll: true });
     };
