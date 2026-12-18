@@ -1,5 +1,5 @@
 // Stage 0: cut each design/*.png into 1440px-wide JPG slices (~1600px tall) in design/_preview/.
-// Usage: node tools/slice-previews.mjs   (run from repo root or tools/)
+// Usage: node tools/slice-previews.mjs [nameFilter...]   (run from repo root or tools/)
 import sharp from 'sharp';
 import { readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -13,7 +13,9 @@ const WIDTH = 1440;
 const SLICE_H = 1600;
 
 await mkdir(outDir, { recursive: true });
-const files = (await readdir(designDir)).filter(f => f.toLowerCase().endsWith('.png'));
+// Optional args: only slice files whose name contains one of them, e.g. `node tools/slice-previews.mjs LIST`
+const only = process.argv.slice(2);
+const files = (await readdir(designDir)).filter(f => f.toLowerCase().endsWith('.png') && (!only.length || only.some(o => f.includes(o))));
 
 for (const file of files) {
   const src = path.join(designDir, file);

@@ -725,7 +725,6 @@ html.menu-open { overflow: hidden; }
   gap: 16px;
   padding-bottom: calc(10 * var(--u));
   border-bottom: 1px solid var(--c-line);
-  margin-bottom: calc(28 * var(--u));
   font-size: max(13px, calc(15 * var(--u)));
 }
 .no-js .works-toolbar { display: none; }
@@ -769,7 +768,7 @@ html.menu-open { overflow: hidden; }
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin: calc(-8 * var(--u)) 0 calc(28 * var(--u));
+  margin: calc(20 * var(--u)) 0 0;
 }
 .expertise-filter[hidden] { display: none; }
 .filter-chip {
@@ -788,32 +787,28 @@ html.menu-open { overflow: hidden; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: calc(8 * var(--u));
+  margin-top: calc(28 * var(--u));
 }
 .works-grid[hidden], .works-grid > li[hidden], .works-list li[hidden] { display: none; }
 
+/* LIST view — WORK_SECTION_LIST_VERSION.png: compact text rows hanging off the toolbar line,
+   columns at 836 / 909 / 1497px of the 1920 artboard (under YEAR, EXPERTISE and Search). */
 .works-list[hidden] { display: none; }
-.works-list__head, .works-list a {
-  display: grid;
-  grid-template-columns: 2fr 1.4fr 0.6fr 1fr;
-  gap: 16px;
-  align-items: baseline;
-}
-.works-list__head {
-  font-size: max(12px, calc(13 * var(--u)));
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--c-text-2);
-  padding-bottom: 10px;
-}
 .works-list a {
-  padding: calc(22 * var(--u)) 0;
-  border-top: 1px solid var(--c-line);
-  transition: padding-left 0.3s var(--ease), color 0.2s var(--ease);
+  display: grid;
+  grid-template-columns: calc(764 * var(--u)) calc(73 * var(--u)) calc(588 * var(--u)) auto;
+  align-items: baseline;
+  padding: calc(15 * var(--u)) 0 calc(13 * var(--u));
+  border-bottom: 1px solid var(--c-line);
+  font-size: max(13px, calc(15 * var(--u)));
+  transition: background-color 0.2s var(--ease);
 }
-.works-list li:last-child a { border-bottom: 1px solid var(--c-line); }
-.works-list a:hover { padding-left: 12px; }
-.wl-name { font-family: var(--font-display); font-weight: 600; font-size: max(20px, calc(32 * var(--u))); line-height: 1.15; }
-.wl-client, .wl-year, .wl-exp { color: #555; font-size: max(14px, calc(17 * var(--u))); }
+.wl-name { color: var(--c-text); }
+.wl-year, .wl-exp, .wl-cta { font-size: max(11px, calc(12.5 * var(--u))); color: #444; }
+.wl-cta { display: inline-flex; align-items: center; gap: calc(36 * var(--u)); }
+.wl-cta svg { width: max(9px, calc(10 * var(--u))); height: auto; color: #999; transition: color 0.2s var(--ease); }
+.works-list a:hover { background: var(--c-grey); }
+.works-list a:hover .wl-cta svg, .works-list a:focus-visible .wl-cta svg { color: var(--c-text); }
 
 .works + .giant-wordmark { margin-top: calc(210 * var(--u)); }
 
@@ -826,24 +821,22 @@ html.menu-open { overflow: hidden; }
     grid-template-areas: "views search" "filters filters";
     row-gap: 14px;
     padding-bottom: 8px;
-    margin-bottom: 16px;
   }
   .works-toolbar__views { grid-area: views; gap: 20px; }
   .works-toolbar__search { grid-area: search; min-width: 0; width: 100%; max-width: 220px; }
   .works-toolbar__filters { grid-area: filters; justify-content: flex-start; gap: 20px; }
   .works-toolbar__label { margin-right: 0; }
   .tb-btn { padding: 8px 0 4px; }
-  .expertise-filter { justify-content: flex-start; margin: 0 0 16px; }
-  .works-grid { grid-template-columns: 1fr; gap: 10px; }
-  .works-list__head { display: none; }
-  .works-list li:first-child a { border-top: 0; }
+  .expertise-filter { justify-content: flex-start; margin: 16px 0 0; }
+  .works-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
   .works-toolbar__search input { font-size: 16px; } /* prevents iOS zoom on focus */
-  .works-list a { grid-template-columns: 1fr auto; row-gap: 2px; padding: 16px 0; }
-  .wl-name { grid-column: 1 / -1; }
-  .wl-client { grid-column: 1; }
-  .wl-year { grid-column: 2; grid-row: 2; text-align: right; }
-  .wl-exp { grid-column: 1 / -1; font-size: 13px; }
-  .works-list a:hover { padding-left: 0; }
+  .works-list a { grid-template-columns: auto 1fr auto; column-gap: 12px; row-gap: 2px; padding: 14px 0; font-size: 15px; }
+  .wl-name { grid-column: 1 / 3; grid-row: 1; }
+  .wl-year { grid-column: 1; grid-row: 2; }
+  .wl-exp { grid-column: 2; grid-row: 2; }
+  .wl-year, .wl-exp, .wl-cta { font-size: 13px; }
+  .wl-cta { grid-column: 3; grid-row: 1 / 3; align-self: center; gap: 10px; }
+  .works-list a:hover { background: none; }
   .works + .giant-wordmark { margin-top: 64px; }
 }
 @media (min-width: 901px) and (max-width: 1200px) {

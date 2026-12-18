@@ -114,21 +114,21 @@
   }
 
   /* ---------- Our Works: view toggle, sort, expertise filter, search ----------
-     Placeholder project data. Cards and list rows are written in work.html
+     Project data (years / expertise are placeholders). Cards and list rows are written in work.html
      (so the page reads without JS); they are matched to this data by data-id. */
   const PROJECTS = [
     { id: 'stayfolio',            name: 'STAYFOLIO',                 client: 'STAYFOLIO',           year: 2026, expertise: 'Commercial' },
     { id: 'sight-beyond-seeing',  name: 'Sight Beyond Seeing',       client: 'Hyundai Motor Group', year: 2026, expertise: 'Commercial' },
-    { id: 'p03',                  name: 'Project Title 03',          client: 'Client Name',         year: 2025, expertise: 'Campaign' },
-    { id: 'p04',                  name: 'Project Title 04',          client: 'Client Name',         year: 2025, expertise: 'Commercial' },
+    { id: 'hyundai-shucle',       name: 'Hyundai Shucle',            client: 'Hyundai Motor Group', year: 2025, expertise: 'Campaign' },
+    { id: 'maria-hospital',       name: 'Maria Hospital',            client: 'Maria Hospital',      year: 2025, expertise: 'Commercial' },
     { id: 'house-of-mccain',      name: 'House of McCain',           client: 'McCain',              year: 2025, expertise: 'Brand Experience' },
     { id: 'hyundai-nano-cooling', name: 'Hyundai Nano Cooling Film', client: 'Hyundai Motor Group', year: 2024, expertise: 'Commercial' },
-    { id: 'p07',                  name: 'Project Title 07',          client: 'Client Name',         year: 2024, expertise: 'Campaign' },
-    { id: 'p08',                  name: 'Project Title 08',          client: 'Client Name',         year: 2023, expertise: 'Commercial' },
-    { id: 'p09',                  name: 'Project Title 09',          client: 'Client Name',         year: 2023, expertise: 'Campaign' },
-    { id: 'p10',                  name: 'Project Title 10',          client: 'Client Name',         year: 2022, expertise: 'Campaign' },
-    { id: 'p11',                  name: 'Project Title 11',          client: 'Client Name',         year: 2021, expertise: 'Commercial' },
-    { id: 'p12',                  name: 'Project Title 12',          client: 'Client Name',         year: 2020, expertise: 'Brand Experience' },
+    { id: 'us-soy',               name: 'U.S. Soy',                  client: 'U.S. Soy',            year: 2024, expertise: 'Campaign' },
+    { id: 'klairs',               name: 'Klairs',                    client: 'Klairs',              year: 2023, expertise: 'Commercial' },
+    { id: 'tylenol',              name: 'Tylenol',                   client: 'Tylenol',             year: 2023, expertise: 'Campaign' },
+    { id: 'maeil-dairies',        name: 'Maeil Dairies',             client: 'Maeil Dairies',       year: 2022, expertise: 'Campaign' },
+    { id: 'rebuyforyou',          name: 'Rebuyforyou',               client: 'Rebuyforyou',         year: 2021, expertise: 'Commercial' },
+    { id: 'babitalk',             name: 'Babitalk',                  client: 'Babitalk',            year: 2020, expertise: 'Brand Experience' },
   ];
 
   const works = document.querySelector('.works');
