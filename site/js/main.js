@@ -274,6 +274,43 @@
     }));
   });
 
+  /* ---------- About: team cards flip independently ----------
+     The sticky label row shows the labels of whichever card sits under it. */
+  const teamCards = [...document.querySelectorAll('.team-card')];
+  if (teamCards.length) {
+    const head = document.querySelector('.team__head');
+    const setFace = (card, flipped) => {
+      card.classList.toggle('is-flipped', flipped);
+      const tab = card.querySelector('.flip-tab');
+      tab.setAttribute('aria-pressed', String(flipped));
+      tab.querySelector('.flip-tab__text').textContent = flipped ? 'Flip Back' : 'Flip for more';
+      const [front, back] = card.querySelectorAll('.team-face');
+      front.inert = flipped; back.inert = !flipped;
+      front.setAttribute('aria-hidden', String(flipped));
+      back.setAttribute('aria-hidden', String(!flipped));
+    };
+    const syncHead = () => {
+      if (!head) return;
+      const line = head.getBoundingClientRect().bottom;
+      const current = teamCards.find(c => c.getBoundingClientRect().bottom > line + 40) || teamCards[teamCards.length - 1];
+      head.dataset.side = current.classList.contains('is-flipped') ? 'back' : 'front';
+    };
+    teamCards.forEach(card => {
+      setFace(card, false);
+      card.querySelector('.flip-tab').addEventListener('click', () => {
+        setFace(card, !card.classList.contains('is-flipped'));
+        syncHead();
+      });
+    });
+    let headTick = false;
+    window.addEventListener('scroll', () => {
+      if (headTick) return;
+      headTick = true;
+      requestAnimationFrame(() => { headTick = false; syncHead(); });
+    }, { passive: true });
+    syncHead();
+  }
+
   /* ---------- Film modal (placeholder until real video exists) ----------
      Without JS, [data-film] links simply go to the project page. */
   const filmTriggers = document.querySelectorAll('[data-film]');
