@@ -193,6 +193,87 @@
     render();
   }
 
+  /* ---------- Project page: "Read the full story" expanded state ----------
+     Without JS the story sits below the project body and the links are anchors. */
+  const story = document.getElementById('full-story');
+  const projectBody = document.getElementById('project-body');
+  if (story && projectBody) {
+    const title = document.getElementById('project-title');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const openStory = (focus = true) => {
+      projectBody.classList.add('is-hidden');
+      story.classList.add('is-open');
+      history.replaceState(null, '', '#full-story');
+      title.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      if (focus) story.querySelector('.story-close').focus({ preventScroll: true });
+      window.dispatchEvent(new Event('scroll'));
+    };
+    const closeStory = () => {
+      story.classList.remove('is-open');
+      projectBody.classList.remove('is-hidden');
+      history.replaceState(null, '', location.pathname + location.search);
+      title.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      title.focus({ preventScroll: true });
+    };
+    document.querySelectorAll('[data-story-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openStory(); }));
+    document.querySelectorAll('[data-story-close]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); closeStory(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && story.classList.contains('is-open') && !document.querySelector('dialog[open]')) closeStory(); });
+    if (location.hash === '#full-story') openStory(false); // shared links can point straight at the story
+  }
+
+  /* ---------- 3D stacked carousel (Related Projects) ---------- */
+  document.querySelectorAll('[data-carousel3d]').forEach(root => {
+    const cards = [...root.querySelectorAll('.carousel3d__card')];
+    const caption = root.querySelector('.carousel3d__caption');
+    const track = root.querySelector('.carousel3d__track');
+    const n = cards.length;
+    let active = 0;
+    const layout = () => {
+      cards.forEach((card, i) => {
+        let d = i - active;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        card.style.setProperty('--d', d);
+        card.style.setProperty('--ad', Math.abs(d));
+        card.classList.toggle('is-active', d === 0);
+        const link = card.querySelector('a');
+        link.tabIndex = d === 0 ? 0 : -1;
+        card.setAttribute('aria-hidden', String(d !== 0));
+      });
+      caption.textContent = cards[active].dataset.title;
+    };
+    const go = step => { active = (active + step + n) % n; layout(); };
+    root.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => go(+b.dataset.dir)));
+    root.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    });
+    // Swipe / drag; a tap on a side card brings it to the front instead of opening it.
+    let x0 = null, dragged = false;
+    track.addEventListener('pointerdown', e => { x0 = e.clientX; dragged = false; });
+    track.addEventListener('pointermove', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 8) dragged = true; });
+    track.addEventListener('pointerup', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    });
+    track.addEventListener('pointercancel', () => { x0 = null; });
+    track.addEventListener('dragstart', e => e.preventDefault());
+    cards.forEach((card, i) => card.addEventListener('click', e => {
+      if (dragged) { e.preventDefault(); dragged = false; return; }
+      if (i !== active) { e.preventDefault(); active = i; layout(); }
+    }));
+    layout();
+  });
+
+  /* ---------- More Thoughts cards ---------- */
+  document.querySelectorAll('[data-thoughts]').forEach(root => {
+    const cards = [...root.querySelectorAll('.thoughts__card')];
+    cards.forEach(card => card.querySelector('.thoughts__hit').addEventListener('click', () => {
+      cards.forEach(c => c.classList.toggle('is-active', c === card));
+    }));
+  });
+
   /* ---------- Film modal (placeholder until real video exists) ----------
      Without JS, [data-film] links simply go to the project page. */
   const filmTriggers = document.querySelectorAll('[data-film]');
