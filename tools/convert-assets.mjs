@@ -41,8 +41,8 @@ const photos = {
   'IMG_4844.jpeg': 'team-saffaan-qadir-flip',
   'IMG_4831.jpeg': 'team-lee-jisu',
   'IMG_4845.jpeg': 'team-lee-jisu-flip',
-  'IMG_4832.jpg': 'team-jong-jewon',
-  'IMG_4843.jpeg': 'team-jong-jewon-flip',
+  'IMG_4832.jpg': 'team-jaeyoung-jung',
+  'IMG_4843.jpeg': 'team-jaeyoung-jung-flip',
 };
 
 const logos = {

@@ -125,10 +125,10 @@
     { id: 'hyundai-nano-cooling', name: 'Hyundai Nano Cooling Film', client: 'Hyundai Motor Group', year: 2024, expertise: 'Commercial' },
     { id: 'p07',                  name: 'Project Title 07',          client: 'Client Name',         year: 2024, expertise: 'Campaign' },
     { id: 'p08',                  name: 'Project Title 08',          client: 'Client Name',         year: 2023, expertise: 'Commercial' },
-    { id: 'p09',                  name: 'Project Title 09',          client: 'Client Name',         year: 2023, expertise: '3D / VFX' },
+    { id: 'p09',                  name: 'Project Title 09',          client: 'Client Name',         year: 2023, expertise: 'Campaign' },
     { id: 'p10',                  name: 'Project Title 10',          client: 'Client Name',         year: 2022, expertise: 'Campaign' },
     { id: 'p11',                  name: 'Project Title 11',          client: 'Client Name',         year: 2021, expertise: 'Commercial' },
-    { id: 'p12',                  name: 'Project Title 12',          client: 'Client Name',         year: 2020, expertise: '3D / VFX' },
+    { id: 'p12',                  name: 'Project Title 12',          client: 'Client Name',         year: 2020, expertise: 'Brand Experience' },
   ];
 
   const works = document.querySelector('.works');
