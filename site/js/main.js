@@ -58,4 +58,79 @@
       a.addEventListener('click', e => { e.preventDefault(); close(); })
     );
   }
+
+  /* ---------- Drag-to-scroll rails ----------
+     Touch and trackpads use native scrolling; this only adds mouse dragging. */
+  document.querySelectorAll('.drag-scroll').forEach(rail => {
+    if (rail.scrollWidth <= rail.clientWidth + 1) return;
+    rail.classList.add('is-draggable');
+    let startX = 0, startScroll = 0, moved = false, down = false;
+
+    rail.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false;
+      startX = e.clientX; startScroll = rail.scrollLeft;
+    });
+    rail.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) {
+        moved = true;
+        rail.classList.add('is-dragging');
+        rail.setPointerCapture(e.pointerId);
+      }
+      if (moved) rail.scrollLeft = startScroll - dx;
+    });
+    const end = () => {
+      down = false;
+      if (moved) requestAnimationFrame(() => rail.classList.remove('is-dragging'));
+    };
+    rail.addEventListener('pointerup', end);
+    rail.addEventListener('pointercancel', end);
+    // A drag must not also count as a click on the card underneath.
+    rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    rail.addEventListener('dragstart', e => e.preventDefault());
+  });
+
+  /* ---------- Scroll-progress line (Expertise) ---------- */
+  const progressEls = [...document.querySelectorAll('.scroll-progress')];
+  if (progressEls.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      progressEls.forEach(el => {
+        // 0 when the section top reaches 60% of the viewport, 1 when its bottom does.
+        const section = el.parentElement.getBoundingClientRect();
+        const anchor = vh * 0.6;
+        const p = section.height > 0 ? Math.min(1, Math.max(0, (anchor - section.top) / section.height)) : 1;
+        el.style.setProperty('--progress', p.toFixed(3));
+      });
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  /* ---------- Film modal (placeholder until real video exists) ----------
+     Without JS, [data-film] links simply go to the project page. */
+  const filmTriggers = document.querySelectorAll('[data-film]');
+  if (filmTriggers.length && typeof HTMLDialogElement === 'function') {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'film-modal';
+    dialog.setAttribute('aria-label', 'Film');
+    dialog.innerHTML =
+      '<div class="film-modal__frame">' +
+        '<p class="film-modal__note">Film coming soon</p>' +
+        '<p class="film-modal__sub">Placeholder: the video file has not been supplied yet.</p>' +
+      '</div>' +
+      '<button class="film-modal__close" type="button" aria-label="Close film">' +
+        '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>' +
+      '</button>';
+    document.body.appendChild(dialog);
+    dialog.querySelector('.film-modal__close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    filmTriggers.forEach(t => t.addEventListener('click', e => { e.preventDefault(); dialog.showModal(); }));
+  }
 })();

@@ -72,6 +72,17 @@ for (const [f, name] of Object.entries(photos)) {
     .webp({ quality: 80 })
     .toFile(path.join(imgDir, `${name}.webp`));
   console.log(`img   ${name}.webp  ${info.width}x${info.height}  ${(info.size / 1024).toFixed(0)}KB`);
+
+  // Smaller variants for srcset (phones, thumbnails). Skipped when the source is already that small.
+  for (const w of [640, 1280]) {
+    if (w >= info.width) continue;
+    await sharp(src(f), { limitInputPixels: false })
+      .rotate()
+      .flatten({ background: '#ffffff' })
+      .resize({ width: w })
+      .webp({ quality: 78 })
+      .toFile(path.join(imgDir, `${name}-${w}.webp`));
+  }
 }
 
 for (const [f, name] of Object.entries(logos)) {

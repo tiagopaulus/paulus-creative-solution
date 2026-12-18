@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -37,10 +37,215 @@
   </nav>
 
   <main id="main">
-    <!-- Stage 3 builds the Home sections here. -->
-    <section style="min-height: 60vh; display: grid; place-items: center;">
-      <h1 style="font-family: var(--font-display); font-weight: 600; font-size: max(28px, calc(48 * var(--u)));">Solutions that humanize.</h1>
+
+    <!-- Hero. The space below the line is intentional whitespace (open question 1). -->
+    <section class="hero">
+      <h1 class="hero__title">Solutions that humanize.</h1>
     </section>
+
+    <!-- Our Works -->
+    <section class="home-section" aria-labelledby="works-label">
+      <h2 class="section-label section-label--center" id="works-label">Our Works</h2>
+      <div class="rail drag-scroll" tabindex="0" aria-label="Selected works, scroll sideways">
+        <ul class="rail__track rail__track--works">
+          <li>
+            <article class="work-card">
+              <img src="assets/img/sight-beyond-seeing-640.webp"
+                   srcset="assets/img/sight-beyond-seeing-640.webp 640w, assets/img/sight-beyond-seeing-1280.webp 1280w"
+                   sizes="(max-width: 900px) 82vw, 27vw" width="2400" height="1341" loading="lazy" decoding="async"
+                   alt="A girl in a newspaper hat laughs at her mother">
+              <div class="work-card__overlay">
+                <ul class="work-card__tags"><li>2026</li><li>Commercial</li></ul>
+                <img class="work-card__award" src="assets/logos/award-cannes-lions.png" alt="Cannes Lions" width="800" height="653" loading="lazy">
+                <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Sight Beyond Seeing</a></h3>
+                <div class="work-card__actions">
+                  <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                  <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="work-card">
+              <img src="assets/img/hyundai-nano-cooling-640.webp"
+                   srcset="assets/img/hyundai-nano-cooling-640.webp 640w, assets/img/hyundai-nano-cooling-1280.webp 1280w"
+                   sizes="(max-width: 900px) 82vw, 27vw" width="2400" height="1013" loading="lazy" decoding="async"
+                   alt="Boys splash and play in a muddy river">
+              <div class="work-card__overlay">
+                <ul class="work-card__tags"><li>2024</li><li>Commercial</li></ul>
+                <img class="work-card__award" src="assets/logos/award-sabre.png" alt="The SABRE Awards" width="800" height="475" loading="lazy">
+                <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Hyundai Nano Cooling Film</a></h3>
+                <div class="work-card__actions">
+                  <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                  <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="work-card">
+              <img src="assets/img/work-sofa-couple-640.webp"
+                   srcset="assets/img/work-sofa-couple-640.webp 640w, assets/img/work-sofa-couple-1280.webp 1280w"
+                   sizes="(max-width: 900px) 82vw, 27vw" width="2400" height="1346" loading="lazy" decoding="async"
+                   alt="A couple laughing together on a sofa">
+              <div class="work-card__overlay">
+                <ul class="work-card__tags"><li>2025</li><li>Commercial</li></ul>
+                <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">Project Title</a></h3>
+                <div class="work-card__actions">
+                  <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                  <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="work-card">
+              <img src="assets/img/house-of-mccain-640.webp"
+                   srcset="assets/img/house-of-mccain-640.webp 640w, assets/img/house-of-mccain-1280.webp 1280w"
+                   sizes="(max-width: 900px) 82vw, 27vw" width="2400" height="1392" loading="lazy" decoding="async"
+                   alt="Bright yellow House of McCain pop-up wall with signposts">
+              <div class="work-card__overlay">
+                <ul class="work-card__tags"><li>2025</li><li>Brand Experience</li></ul>
+                <h3 class="work-card__title"><a href="work/sight-beyond-seeing.html">House of McCain</a></h3>
+                <div class="work-card__actions">
+                  <a class="chip chip--ghost" href="work/sight-beyond-seeing.html" data-film>Watch Film <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg></a>
+                  <a class="chip chip--solid" href="work/sight-beyond-seeing.html">Case Study</a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+      <div class="section-actions">
+        <a class="pill pill--dark" href="work.html">View All Work <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="home-section home-section--logos" aria-labelledby="partners-label">
+      <h2 class="section-label section-label--center" id="partners-label">Partners</h2>
+      <div class="rail drag-scroll" tabindex="0" aria-label="Partners, scroll sideways">
+        <ul class="rail__track rail__track--logos">
+          <li class="logo-tile"><img src="assets/logos/partner-hyundai-motor-group.png" alt="Hyundai Motor Group" width="800" height="256" loading="lazy"></li>
+          <li class="logo-tile"><img src="assets/logos/partner-incheon-ih.png" alt="Incheon Housing &amp; City Development Corporation (인천도시공사)" width="800" height="183" loading="lazy"></li>
+          <li class="logo-tile logo-tile--tall"><img src="assets/logos/partner-mccain.png" alt="McCain" width="800" height="465" loading="lazy"></li>
+          <li class="logo-tile"><img src="assets/logos/partner-vidawell.png" alt="vidawell" width="533" height="139" loading="lazy"></li>
+          <li class="logo-tile"><img src="assets/logos/partner-korea-tourism.png" alt="Korea Tourism Organization (한국관광공사)" width="800" height="267" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Awards -->
+    <section class="home-section home-section--logos" aria-labelledby="awards-label">
+      <h2 class="section-label section-label--center" id="awards-label">Awards</h2>
+      <div class="rail drag-scroll" tabindex="0" aria-label="Awards, scroll sideways">
+        <ul class="rail__track rail__track--logos">
+          <li class="logo-tile logo-tile--tall"><img src="assets/logos/award-one-show.png" alt="The One Show" width="800" height="593" loading="lazy"></li>
+          <li class="logo-tile logo-tile--tall"><img src="assets/logos/award-cannes-lions.png" alt="Cannes Lions" width="800" height="653" loading="lazy"></li>
+          <li class="logo-tile logo-tile--tall"><img src="assets/logos/award-sabre.png" alt="The SABRE Awards" width="800" height="475" loading="lazy"></li>
+          <li class="logo-tile logo-tile--tall"><img src="assets/logos/award-spikes-asia.png" alt="Spikes Asia" width="332" height="259" loading="lazy"></li>
+          <li class="logo-tile"><img src="assets/logos/award-lia.png" alt="LIA, London International Awards" width="800" height="211" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Expertise: rows pin and stack while scrolling (desktop) -->
+    <section class="home-section expertise-stack" id="expertise" aria-labelledby="expertise-label">
+      <h2 class="section-label" id="expertise-label">Expertise</h2>
+
+      <div class="exp-rows">
+        <article class="exp-row" style="--i: 0">
+          <div class="exp-row__media">
+            <img src="assets/img/expertise-01-creative-direction-640.webp"
+                 srcset="assets/img/expertise-01-creative-direction-640.webp 640w, assets/img/expertise-01-creative-direction-1280.webp 1280w"
+                 sizes="(max-width: 900px) 100vw, 20vw" width="2400" height="1584" loading="lazy" decoding="async"
+                 alt="Night view over a city river from a studio desk">
+          </div>
+          <span class="exp-row__num">01</span>
+          <h3 class="exp-row__title">Creative Direction</h3>
+          <ul class="exp-row__list">
+            <li>Brief Interpretation</li>
+            <li>Concept Development</li>
+            <li>Tone &amp; Manner Definition</li>
+            <li>Copy &amp; Narrative Direction</li>
+            <li>Team Alignment</li>
+            <li>Client Presentation</li>
+          </ul>
+        </article>
+
+        <article class="exp-row" style="--i: 1">
+          <div class="exp-row__media">
+            <img src="assets/img/expertise-02-art-direction-640.webp"
+                 srcset="assets/img/expertise-02-art-direction-640.webp 640w, assets/img/expertise-02-art-direction-1280.webp 1280w"
+                 sizes="(max-width: 900px) 100vw, 20vw" width="2400" height="1335" loading="lazy" decoding="async"
+                 alt="School bus door with a child-alighting safety alert on screen">
+          </div>
+          <span class="exp-row__num">02</span>
+          <h3 class="exp-row__title">Art Direction</h3>
+          <ul class="exp-row__list">
+            <li>Visual Concept Development</li>
+            <li>Look &amp; Feel Definition</li>
+            <li>Reference &amp; Moodboard Curation</li>
+            <li>Design Quality Control</li>
+            <li>Shoot &amp; Production Direction</li>
+            <li>Asset &amp; Layout Supervision</li>
+          </ul>
+        </article>
+
+        <article class="exp-row" style="--i: 2">
+          <div class="exp-row__media">
+            <img src="assets/img/expertise-03-copywriting-640.webp"
+                 srcset="assets/img/expertise-03-copywriting-640.webp 640w, assets/img/expertise-03-copywriting-1280.webp 1280w"
+                 sizes="(max-width: 900px) 100vw, 20vw" width="2400" height="1406" loading="lazy" decoding="async"
+                 alt="Red key visual with Korean copy listing types of pain">
+          </div>
+          <span class="exp-row__num">03</span>
+          <h3 class="exp-row__title">Copywriting</h3>
+          <ul class="exp-row__list">
+            <li>Headline &amp; Slogan Development</li>
+            <li>Script Writing</li>
+            <li>Brand Voice Development</li>
+            <li>Concept Naming</li>
+            <li>Long-form &amp; Editorial Writing</li>
+            <li>Localization &amp; Transcreation</li>
+          </ul>
+        </article>
+
+        <article class="exp-row" style="--i: 3">
+          <div class="exp-row__media">
+            <div class="placeholder" role="img" aria-label="Image placeholder: 3D / VFX robot arm">3D / VFX image</div>
+          </div>
+          <span class="exp-row__num">04</span>
+          <h3 class="exp-row__title">3D / VFX</h3>
+          <ul class="exp-row__list">
+            <li>3D Asset Creation</li>
+            <li>Motion &amp; Animation</li>
+            <li>Compositing &amp; VFX Integration</li>
+            <li>Lookdev &amp; Rendering</li>
+            <li>Previsualization</li>
+            <li>Tech Pipeline R&amp;D</li>
+          </ul>
+          <a class="pill pill--dark exp-row__more" href="about.html#expertise">Discover More <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar">
+          <span class="scroll-progress__fill"></span>
+          <svg class="scroll-progress__arrow" viewBox="0 0 10 8"><path d="M0 0h10L5 8z" fill="currentColor"/></svg>
+          <span class="scroll-progress__text">Folds while scrolling down</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Giant wordmark -->
+    <div class="giant-wordmark" role="img" aria-label="Creative Solution">
+      <svg viewBox="0 0 1920 470" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+        <text class="giant-wordmark__solution" x="150" y="440" textLength="2130" lengthAdjust="spacing">SOLUTION</text>
+        <text class="giant-wordmark__creative" x="-6" y="298" textLength="1932" lengthAdjust="spacing">CREATIVE</text>
+      </svg>
+    </div>
+
   </main>
 
   <section class="cta" aria-label="Contact">
